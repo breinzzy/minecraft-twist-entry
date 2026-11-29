@@ -1,0 +1,25 @@
+{
+  "name": "minecraft-twist-entry",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/breinzzy/minecraft-twist-entry.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/breinzzy/minecraft-twist-entry/issues"
+  },
+  "homepage": "https://github.com/breinzzy/minecraft-twist-entry#readme",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  },
+  "private": true
+}

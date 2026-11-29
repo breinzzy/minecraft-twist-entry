@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSA MELAYANG — Floating Island</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1826'/%3E%3Cpath d='M16 5l7 9-7 11-7-11z' fill='%239ef0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Nusa Melayang: a voxel floating island that crumbles at its edges"></canvas>
+
+  <!-- in-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-panel">
+      <div class="stat">
+        <span class="label">Crystals</span>
+        <span class="value"><span id="stat-crystals">0</span><span class="dim">/12</span></span>
+      </div>
+      <div class="stat">
+        <span class="label">Island integrity</span>
+        <span class="value"><span id="stat-integrity">100</span><span class="dim">%</span></span>
+        <div class="bar"><div id="integrity-fill"></div></div>
+      </div>
+      <div class="stat">
+        <span class="label">Time</span>
+        <span class="value" id="stat-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="hud-note" id="hud-note">The edge is falling away. Build outward.</div>
+
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <div class="hotbar-wrap">
+      <div id="hotbar" class="hotbar" aria-label="Block selection"></div>
+      <div class="controls">
+        <b>WASD</b> move &middot; <b>Mouse</b> look &middot; <b>Space</b> jump &middot;
+        <b>Left-click</b> mine &middot; <b>Right-click</b> place &middot; <b>1–9</b> block &middot; <b>Esc</b> pause
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+
+  <!-- title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="eyebrow">A voxel survival sandbox</div>
+      <h1>NUSA<br>MELAYANG</h1>
+      <div class="subtitle">FL O A T I N G &nbsp; I S L A N D</div>
+      <p class="blurb">
+        You wake on an island in the golden sky. Its edges are already coming apart.
+        Mine the rock beneath you, bridge out across the air, and gather the twelve
+        glowing sky crystals before the last of the island drops away.
+      </p>
+      <button id="start-button" class="big-button">Start</button>
+      <div class="title-controls">
+        <span><b>WASD</b> move</span>
+        <span><b>Mouse</b> look</span>
+        <span><b>Space</b> jump</span>
+        <span><b>Left-click</b> mine</span>
+        <span><b>Right-click</b> place</span>
+        <span><b>1–9</b> pick block</span>
+      </div>
+      <div class="hint">Click Start to lock the mouse. Press Esc any time to pause.</div>
+    </div>
+  </div>
+
+  <!-- pause screen -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="title-card small">
+      <h2>Paused</h2>
+      <p class="blurb">The island waits. Click below to keep going.</p>
+      <button id="resume-button" class="big-button">Resume</button>
+    </div>
+  </div>
+
+  <!-- game over / win screen -->
+  <div id="over-screen" class="overlay hidden">
+    <div class="title-card">
+      <div class="eyebrow" id="over-eyebrow">The island took you</div>
+      <h2 id="over-title">You fell</h2>
+      <p class="blurb" id="over-text"></p>
+      <div class="over-stats">
+        <div><span class="label">Crystals</span><span class="value" id="over-crystals">0 / 12</span></div>
+        <div><span class="label">Time</span><span class="value" id="over-time">0:00</span></div>
+        <div><span class="label">Integrity left</span><span class="value" id="over-integrity">0%</span></div>
+      </div>
+      <button id="restart-button" class="big-button">Restart</button>
+      <div class="hint">A new island forms each run.</div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading">Carving the island…</div>
+</div>
+
+<script src="./vendor/three.min.js"></script>
+<script src="./src/blocks.js"></script>
+<script src="./src/decor.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/world.js"></script>
+<script src="./src/sky.js"></script>
+<script src="./src/player.js"></script>
+<script src="./src/game.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
